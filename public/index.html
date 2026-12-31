@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent Inbox · 本机 Codex</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7M12 4v16"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 7V6a2 2 0 0 1 2-2H10l2 3h7.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M5 18a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 3Z"/></symbol>
+  </svg>
+  <aside>
+    <div class="brand"><img src="/logo.svg" alt="">Agent Inbox</div>
+    <button id="new" class="primary"><svg><use href="#plus"/></svg>新建线程<kbd>Alt N</kbd></button>
+    <label class="search"><svg><use href="#search"/></svg><input id="searchbox" type="search" placeholder="搜索标题、目录或 ID" autocomplete="off" aria-label="搜索线程"></label>
+    <nav aria-label="线程过滤">
+      <button data-filter="all" aria-pressed="true">全部 <span id="count"></span></button>
+      <button data-filter="loaded" aria-pressed="false" title="本机持锁，含归属待确认的线程">本机已加载</button>
+      <button data-filter="inbox" aria-pressed="false">入口管理</button>
+    </nav>
+    <div id="list" aria-label="线程列表"></div>
+    <footer><svg><use href="#desktop"/></svg><span>本机 Codex</span><small id="connection">连接中</small></footer>
+  </aside>
+  <main class="new">
+    <header>
+      <div class="heading"><h1 id="title">新建线程</h1><div id="meta"></div></div>
+      <button id="release" hidden><svg><use href="#desktop"/></svg>交给桌面</button>
+      <button id="copyId" hidden title="复制线程 ID" aria-label="复制线程 ID"><svg><use href="#copy"/></svg></button>
+      <button id="reload" title="刷新" aria-label="刷新"><svg><use href="#refresh"/></svg></button>
+    </header>
+    <div id="problem" role="alert" hidden></div>
+    <div id="history" tabindex="0"><article></article></div>
+    <section id="welcome">
+      <img src="/logo.svg" alt="">
+      <h2>在本机开始对话</h2>
+      <p>新线程由入口管理。聊完后，交给 Codex 桌面端继续。</p>
+    </section>
+    <section id="compose">
+      <div id="status" role="status"></div>
+      <div id="error" role="alert" hidden></div>
+      <form>
+        <textarea id="message" rows="3" maxlength="12000" placeholder="给 Codex 发消息…" aria-label="消息" disabled></textarea>
+        <div class="controls">
+          <svg><use href="#folder"/></svg><span id="cwd"></span><span id="policy"></span>
+          <button type="submit" id="submit" class="primary" title="发送 (Enter)" disabled><span>发送</span><svg><use href="#send"/></svg></button>
+        </div>
+      </form>
+      <div class="helper"><span id="help"></span><span>Enter 发送　Shift + Enter 换行</span></div>
+    </section>
+    <div id="toast" role="status" hidden></div>
+  </main>
+</body>
+</html>

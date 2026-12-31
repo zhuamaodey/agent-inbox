@@ -1,0 +1,14 @@
+node_modules/
+.local/
+.env*
+*.log
+*.sqlite*
+*.jsonl
+*.pem
+*.key
+*.png
+*.jpg
+*.zip
+*.har
+.DS_Store
+Thumbs.db
